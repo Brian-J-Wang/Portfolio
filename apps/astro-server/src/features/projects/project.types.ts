@@ -1,6 +1,6 @@
 import { type components } from "@/types/api";
 
-export type Project = components["schemas"]["Project"];
+export type Project = components["schemas"]["ProjectResponse"];
 
 export type ProjectData = components["schemas"]["ProjectMetadata"];
 

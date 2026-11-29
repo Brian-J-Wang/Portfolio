@@ -1,9 +1,11 @@
+import clsx from "clsx";
 import Button from "@/components/ui/button";
 import {
 	FieldGroup,
 	Field,
 	FieldLabel,
 	FieldError,
+	FieldGroupTitle,
 } from "@/components/ui/field";
 import Input from "@/components/ui/input";
 import Textarea from "@/components/ui/textarea";
@@ -12,6 +14,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { FormDataSchema } from "./contactForm.schema";
 import useSendMessage from "./contactForm.hook";
 import Spinner from "../ui/spinner";
+import styles from "./contactForm.module.css";
 
 const ContactForm = () => {
 	const {
@@ -27,12 +30,15 @@ const ContactForm = () => {
 		<form
 			noValidate
 			action="submit"
-			className="w-100 bg-foreground pt-7 pb-8 px-8 box-content rounded-xl"
+			className={clsx(
+				"w-100 pt-7 pb-8 px-8 box-content",
+				styles.contactForm,
+			)}
 			onSubmit={handleSubmit(handleSend)}
 			autoComplete="off"
 		>
 			<FieldGroup>
-				<h3 className="text-2xl font-semibold mb-4">Send a Message</h3>
+				<FieldGroupTitle>Send a Message</FieldGroupTitle>
 				<Field>
 					<FieldLabel htmlFor="query-name">Name</FieldLabel>
 					<Input

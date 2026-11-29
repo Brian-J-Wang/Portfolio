@@ -1,0 +1,5 @@
+.contactForm {
+	background-color: var(--foreground);
+	color: var(--background);
+	border-radius: var(--radius-xl);
+}

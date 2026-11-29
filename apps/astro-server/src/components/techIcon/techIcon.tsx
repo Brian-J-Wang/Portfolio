@@ -54,7 +54,9 @@ const TechIcon: React.FC<TechIconProps> = ({
 	size,
 	onClick,
 }) => {
-	const { icon, backgroundColor, displayName } = new TechSkill(name);
+	const { icon, backgroundColor, displayName, iconOverride } = new TechSkill(
+		name,
+	);
 
 	return (
 		<div
@@ -68,11 +70,20 @@ const TechIcon: React.FC<TechIconProps> = ({
 			)}
 			onClick={onClick}
 		>
-			<StackIcon
-				name={icon}
-				className="h-full"
-				variant={inactive ? "grayscale" : "light"}
-			/>
+			{iconOverride ? (
+				<img
+					src={`${iconOverride}`}
+					alt={displayName}
+					className="h-full"
+				/>
+			) : (
+				<StackIcon
+					name={icon}
+					className="h-full"
+					variant={inactive ? "grayscale" : "light"}
+				/>
+			)}
+
 			{showName && (
 				<small className={textVariants({ size })}>{displayName}</small>
 			)}

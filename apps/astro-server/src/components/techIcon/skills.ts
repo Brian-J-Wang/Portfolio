@@ -30,7 +30,7 @@ const techStackSkills: TechStackSkills = {
 	expressjs: {
 		bg: "#000000",
 		displayName: "ExpressJS",
-		iconOverride: "Express.svg",
+		iconOverride: "/icons/Express.svg",
 	},
 	figma: {
 		bg: "#F24E1E",

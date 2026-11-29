@@ -13,7 +13,7 @@ const SectionTitle: React.FC<SectionTitleProps> = ({
 	className,
 }: SectionTitleProps) => {
 	return (
-		<div className={clsx("mb-8", className)}>
+		<div className={className}>
 			<h2 className={clsx(styles.title, "text-5xl text-center mb-4")}>
 				{children}
 			</h2>

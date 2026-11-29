@@ -25,8 +25,8 @@ function CardInset({
 			data-slot="card-inset"
 			data-inset-anchor={anchor}
 			className={clsx(
-				styles["card-inset"],
-				styles[`card-inset--${anchor}`],
+				styles.card__inset,
+				styles[`card__inset--${anchor}`],
 				className,
 			)}
 			{...props}
@@ -80,11 +80,11 @@ function Card({ className, children, ...props }: ComponentProps<"div">) {
 	}
 
 	return (
-		<div ref={wrapperRef} className={styles["card-wrapper"]}>
+		<div ref={wrapperRef} className={styles.cardWrapper}>
 			<div
 				data-slot="card"
 				data-inset-anchor={activeAnchor}
-				className={clsx(styles.card, styles["card-masked"], className)}
+				className={clsx(styles.card, styles["card--masked"], className)}
 				{...props}
 			>
 				{cardChildren}
@@ -93,8 +93,8 @@ function Card({ className, children, ...props }: ComponentProps<"div">) {
 				ref={insetRef}
 				data-slot="card-inset"
 				className={clsx(
-					styles["card-inset"],
-					styles[`card-inset--${activeAnchor}`],
+					styles.card__inset,
+					styles[`card__inset--${activeAnchor}`],
 					insetElement.props.className,
 				)}
 			>
@@ -108,7 +108,7 @@ function CardHeader({ className, ...props }: ComponentProps<"div">) {
 	return (
 		<div
 			data-slot="card-header"
-			className={clsx(styles["card-header"], className)}
+			className={clsx(styles.card__header, className)}
 			{...props}
 		/>
 	);
@@ -118,7 +118,7 @@ function CardTitle({ className, ...props }: ComponentProps<"div">) {
 	return (
 		<div
 			data-slot="card-title"
-			className={clsx(styles["card-title"], className)}
+			className={clsx(styles.card__title, className)}
 			{...props}
 		/>
 	);
@@ -128,7 +128,7 @@ function CardDescription({ className, ...props }: ComponentProps<"div">) {
 	return (
 		<div
 			data-slot="card-description"
-			className={clsx(styles["card-description"], className)}
+			className={clsx(styles.card__description, className)}
 			{...props}
 		/>
 	);
@@ -138,7 +138,7 @@ function CardAction({ className, ...props }: ComponentProps<"div">) {
 	return (
 		<div
 			data-slot="card-action"
-			className={clsx(styles["card-action"], className)}
+			className={clsx(styles.card__action, className)}
 			{...props}
 		/>
 	);
@@ -148,7 +148,7 @@ function CardContent({ className, ...props }: ComponentProps<"div">) {
 	return (
 		<div
 			data-slot="card-content"
-			className={clsx(styles["card-content"], className)}
+			className={clsx(styles.card__content, className)}
 			{...props}
 		/>
 	);
@@ -158,7 +158,7 @@ function CardFooter({ className, ...props }: ComponentProps<"div">) {
 	return (
 		<div
 			data-slot="card-footer"
-			className={clsx(styles["card-footer"], className)}
+			className={clsx(styles.card__footer, className)}
 			{...props}
 		/>
 	);

@@ -38,6 +38,16 @@ function FieldGroup({ className, ...props }: ComponentProps<"div">) {
 	);
 }
 
+function FieldGroupTitle({ className, ...props }: ComponentProps<"h2">) {
+	return (
+		<h2
+			data-slot="field-group-title"
+			className={`${styles["field-group-title"]} ${className ?? ""}`.trim()}
+			{...props}
+		/>
+	);
+}
+
 function Field({
 	className,
 	orientation = "vertical",
@@ -184,4 +194,5 @@ export {
 	FieldSet,
 	FieldContent,
 	FieldTitle,
+	FieldGroupTitle,
 };

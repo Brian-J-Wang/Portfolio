@@ -8,7 +8,7 @@
 	&:has(~ input:required) {
 		&::after {
 			content: " *";
-			color: var(--color-destructive);
+			color: var(--destructive);
 		}
 	}
 

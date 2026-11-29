@@ -5,12 +5,12 @@
 	transform-origin: var(--radix-popover-content-transform-origin);
 	animation-duration: var(--default-transition-duration);
 	animation-timing-function: var(--ease-out);
-	border: 1px solid var(--color-border);
+	border: 1px solid var(--border);
 	border-radius: var(--radius-md);
 	outline: none;
-	background-color: var(--color-popover);
+	background-color: var(--popover);
 	box-shadow: var(--shadow-md);
-	color: var(--color-popover-foreground);
+	color: var(--popover-foreground);
 
 	/* Side */
 	&[data-side="top"] {

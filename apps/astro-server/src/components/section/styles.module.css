@@ -1,0 +1,22 @@
+.section {
+	display: flex;
+	flex-direction: column;
+	max-width: var(--max-page-width);
+	width: 100%;
+	margin: 32px var(--page-margins);
+}
+
+.title {
+	font-size: var(--text-5xl);
+	font-weight: 600;
+	line-height: 1.2;
+	color: var(--secondary);
+	filter: drop-shadow(0px 0px 8px rgba(0, 0, 0, 0.1));
+	text-align: center;
+	letter-spacing: -1px;
+	margin-bottom: 4px;
+}
+
+.subtitle {
+	text-align: left;
+}

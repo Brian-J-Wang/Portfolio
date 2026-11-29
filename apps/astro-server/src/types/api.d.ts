@@ -111,31 +111,6 @@ export interface components {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
         };
-        /** Project */
-        Project: {
-            /** @description MongoDB document ObjectID */
-            _id?: components["schemas"]["PydanticObjectId"] | null;
-            /** Node Id */
-            node_id: string;
-            project_metadata: components["schemas"]["ProjectMetadata"];
-            /**
-             * @default {
-             *       "date_updated": "2026-11-21T07:46:17.110975Z",
-             *       "content": ""
-             *     }
-             */
-            project_content: components["schemas"]["ProjectContent"];
-            /**
-             * Created At
-             * Format: date-time
-             */
-            created_at?: string;
-            /**
-             * Updated At
-             * Format: date-time
-             */
-            updated_at?: string;
-        };
         /** ProjectContent */
         ProjectContent: {
             /**
@@ -190,8 +165,23 @@ export interface components {
              */
             featured: boolean;
         };
-        /** @example 5eb7cf5a86d9755df3a6c593 */
-        PydanticObjectId: string;
+        /** ProjectResponse */
+        ProjectResponse: {
+            /** Node Id */
+            node_id: string;
+            project_metadata: components["schemas"]["ProjectMetadata"];
+            project_content: components["schemas"]["ProjectContent"];
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
         /** ValidationError */
         ValidationError: {
             /** Location */
@@ -264,7 +254,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Project"][];
+                    "application/json": components["schemas"]["ProjectResponse"][];
                 };
             };
             /** @description Validation Error */
@@ -314,7 +304,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                project_id: number;
+                project_id: string;
             };
             cookie?: never;
         };
@@ -326,7 +316,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": unknown;
+                    "application/json": components["schemas"]["ProjectResponse"];
                 };
             };
             /** @description Validation Error */
@@ -359,7 +349,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Project"][];
+                    "application/json": components["schemas"]["ProjectResponse"][];
                 };
             };
             /** @description Validation Error */
@@ -409,7 +399,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                project_id: number;
+                project_id: string;
             };
             cookie?: never;
         };
@@ -421,7 +411,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": unknown;
+                    "application/json": components["schemas"]["ProjectResponse"];
                 };
             };
             /** @description Validation Error */

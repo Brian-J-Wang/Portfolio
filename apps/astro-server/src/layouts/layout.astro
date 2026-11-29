@@ -47,9 +47,9 @@ const links = [
 				</ul>
 			</div>
 		</header>
-		<main class="relative">
+		<main class="relative flex flex-col gap-12 py-8">
 			<Topography
-				className="absolute w-full h-full"
+				className="absolute w-full h-full -z-10"
 				client:only="react"
 			/>
 			<slot />

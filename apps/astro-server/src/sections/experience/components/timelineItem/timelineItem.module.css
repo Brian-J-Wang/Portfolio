@@ -29,3 +29,38 @@
 	font-weight: 500;
 	color: var(--color-neutral-700);
 }
+
+.timelineItem__highlight {
+	font-size: var(--text-base);
+	color: var(--color-neutral-700);
+	line-height: 1.6;
+}
+
+.timelineItem__bullet {
+	border-radius: 9999px;
+	background-color: var(--color-secondary);
+}
+
+.timelineItem__link {
+	font-size: var(--text-sm);
+	font-weight: 500;
+	color: var(--color-secondary);
+	text-decoration: none;
+}
+
+.timelineItem__link:hover {
+	text-decoration: underline;
+}
+
+.timelineItem__toggle {
+	font-size: var(--text-sm);
+	font-weight: 500;
+	color: var(--color-secondary);
+	background: none;
+	border: none;
+	cursor: pointer;
+}
+
+.timelineItem__toggle:hover {
+	text-decoration: underline;
+}

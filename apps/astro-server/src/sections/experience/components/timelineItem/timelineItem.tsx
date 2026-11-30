@@ -26,9 +26,7 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
 			<article className="w-full">
 				<header className="flex flex-col sm:flex-row items-start justify-between gap-2 sm:gap-4 mb-2 ">
 					<div>
-						<h3 className={clsx(styles.timelineItem__title)}>
-							{title}
-						</h3>
+						<h3 className={styles.timelineItem__title}>{title}</h3>
 						<p
 							className={clsx(
 								styles.timelineItem__organization,
@@ -66,12 +64,8 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
 							</p>
 						)}
 
-						<p className={styles.timelineItem__summary}>
-							{entry.summary}
-						</p>
-
 						{entry.techStack.length > 0 && (
-							<div className="flex flex-wrap gap-2">
+							<div className="flex flex-wrap gap-2 mb-3">
 								{entry.techStack.map((tech) => (
 									<TechIcon
 										key={tech}
@@ -83,6 +77,10 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
 								))}
 							</div>
 						)}
+
+						<p className={styles.timelineItem__summary}>
+							{entry.summary}
+						</p>
 					</>
 				)}
 			</article>

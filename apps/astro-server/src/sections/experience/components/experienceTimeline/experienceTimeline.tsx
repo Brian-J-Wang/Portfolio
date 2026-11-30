@@ -50,26 +50,24 @@ function ExperienceTimelineGroup({
 	detailLevel = "detailed",
 }: ExperienceTimelineGroupProps) {
 	return (
-		<>
-			<li className={"flex flex-col gap-4"}>
-				<span
-					className={clsx(
-						styles.experienceTimeline__yearLabel,
-						"flex items-center gap-4",
-					)}
-				>
-					{year}
-				</span>
-				<ol className="flex flex-col gap-8">
-					{entries.map((entry) => (
-						<TimelineItem
-							key={entry.id}
-							entry={entry}
-							detailLevel={detailLevel}
-						/>
-					))}
-				</ol>
-			</li>
-		</>
+		<li className={"flex flex-col gap-4"}>
+			<span
+				className={clsx(
+					styles.experienceTimeline__yearLabel,
+					"flex items-center gap-4",
+				)}
+			>
+				{year}
+			</span>
+			<ol className="flex flex-col gap-8">
+				{entries.map((entry) => (
+					<TimelineItem
+						key={entry.id}
+						entry={entry}
+						detailLevel={detailLevel}
+					/>
+				))}
+			</ol>
+		</li>
 	);
 }

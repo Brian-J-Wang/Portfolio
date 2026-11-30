@@ -22,7 +22,6 @@ const ProjectCarousel: React.FC<ProjectCarouselProps> = ({ projects }) => {
 			opts={{
 				align: "start",
 			}}
-			className="mr-8"
 		>
 			<CarouselContent className="h-240">
 				{projects.map((project) => (

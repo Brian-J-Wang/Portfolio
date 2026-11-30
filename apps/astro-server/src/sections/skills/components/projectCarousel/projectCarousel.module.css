@@ -10,8 +10,8 @@
 	align-items: center;
 	text-align: center;
 	position: relative;
-	border-radius: var(--border-radius);
-	border: 2px dotted var(--color-neutral-300);
+	border-radius: var(--radius-lg);
+	border: 2px dotted var(--color-secondary-300);
 	background: transparent;
 	width: 100%;
 	height: 100%;
@@ -24,10 +24,10 @@
 }
 
 .exploreCard:hover {
-	border-color: var(--color-secondary);
+	border-color: var(--color-secondary-500);
 
 	.exploreCard__title {
-		color: var(--color-secondary);
+		color: var(--color-secondary-500);
 	}
 }
 
@@ -48,8 +48,8 @@
 }
 
 .exploreCard:hover .exploreCard__icon {
-	border-color: var(--color-secondary);
-	color: var(--color-secondary);
+	border-color: var(--color-secondary-500);
+	color: var(--color-secondary-500);
 }
 
 .exploreCard__title {
@@ -76,7 +76,7 @@
 	gap: 6px;
 	font-size: 0.925rem;
 	font-weight: 500;
-	color: var(--color-secondary);
+	color: var(--color-secondary-500);
 	padding: 6px 14px;
 	border-radius: var(--radius-sm);
 	border: 1px solid var(--color-neutral-200);
@@ -86,10 +86,10 @@
 }
 
 .exploreCard:hover .exploreCard__cta {
-	border-color: var(--color-secondary);
+	border-color: var(--color-secondary-500);
 	background-color: color-mix(
 		in oklab,
-		var(--color-secondary) 8%,
+		var(--color-secondary-500) 8%,
 		transparent
 	);
 }
@@ -104,7 +104,7 @@
 	right: -24px;
 	top: 50%;
 	transform: translateY(-50%);
-	z-index: 20;
+	z-index: 10;
 }
 
 @media (max-width: 1024px) {
@@ -136,11 +136,11 @@
 }
 
 .paginationDot:focus-visible {
-	box-shadow: 0 0 0 2px var(--color-secondary);
+	box-shadow: 0 0 0 2px var(--color-secondary-500);
 }
 
 .paginationDotActive {
-	background-color: var(--color-secondary);
+	background-color: var(--color-secondary-500);
 	height: 24px;
 	border-radius: 9999px;
 }

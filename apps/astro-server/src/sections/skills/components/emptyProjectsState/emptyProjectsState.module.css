@@ -1,0 +1,35 @@
+.emptyState {
+	text-align: center;
+	border-radius: var(--radius-2xl);
+	border: 1px dashed var(--color-neutral-300);
+	background-color: color-mix(
+		in oklab,
+		var(--color-neutral-50) 50%,
+		transparent
+	);
+}
+
+.emptyState__title {
+	font-size: var(--text-lg);
+	font-weight: 500;
+	color: var(--color-neutral-700);
+}
+
+.emptyState__description {
+	font-size: var(--text-sm);
+	color: var(--color-neutral-500);
+}
+
+.emptyState__button {
+	font-size: var(--text-sm);
+	font-weight: 500;
+	background-color: var(--color-neutral-800);
+	color: var(--color-neutral-50);
+	border-radius: var(--radius-lg);
+	cursor: pointer;
+	transition: background-color 0.15s ease;
+}
+
+.emptyState__button:hover {
+	background-color: var(--color-neutral-900);
+}

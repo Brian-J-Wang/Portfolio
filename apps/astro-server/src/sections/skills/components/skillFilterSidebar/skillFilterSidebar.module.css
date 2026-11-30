@@ -1,0 +1,45 @@
+.sidebar {
+	user-select: none;
+}
+
+.sidebar__heading {
+	white-space: nowrap;
+	font-size: var(--text-5xl);
+	font-weight: 600;
+	line-height: 1.2;
+	color: var(--secondary);
+	filter: drop-shadow(0px 0px 8px rgba(0, 0, 0, 0.1));
+	text-align: left;
+	letter-spacing: -1px;
+}
+
+.sidebar__categoryTitle {
+	font-size: var(--text-sm);
+	font-weight: 600;
+	color: var(--color-neutral-500);
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+}
+
+.sidebar__badge {
+	cursor: pointer;
+	user-select: none;
+	transition:
+		transform 0.15s ease,
+		filter 0.15s ease,
+		box-shadow 0.15s ease;
+}
+
+.sidebar__badge:hover {
+	transform: scale(1.05);
+}
+
+.sidebar__badge:active {
+	transform: scale(0.95);
+}
+
+.sidebar__badge--selected {
+	outline: 2px solid var(--secondary);
+	outline-offset: 2px;
+	box-shadow: var(--shadow-sm);
+}

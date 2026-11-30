@@ -1,0 +1,71 @@
+.timelineItem__card {
+	width: 100%;
+}
+
+.timelineItem__header {
+	display: flex;
+	justify-content: space-between;
+	gap: 16px;
+	margin-bottom: 12px;
+}
+
+.timelineItem__title {
+	margin: 0 0 4px;
+	font-weight: 700;
+	color: var(--color-neutral-900);
+	letter-spacing: -0.02em;
+}
+
+.timelineItem__organization {
+	margin: 0;
+	font-size: var(--text-base);
+	color: var(--color-neutral-600);
+}
+
+.timelineItem__location {
+	color: var(--color-neutral-400);
+}
+
+.timelineItem__badge {
+	font-size: var(--text-xs, 0.75rem);
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	padding: 3px 10px;
+	border-radius: 9999px;
+	white-space: nowrap;
+}
+
+.timelineItem__period {
+	font-size: var(--text-sm);
+	font-weight: 500;
+	color: var(--color-neutral-600);
+	white-space: nowrap;
+}
+
+.timelineItem__summary {
+	margin: 0 0 16px;
+	font-size: var(--text-base);
+	color: var(--color-neutral-600);
+	line-height: 1.65;
+}
+
+.timelineItem__honors {
+	margin: 0 0 14px;
+	font-size: var(--text-sm);
+	font-weight: 500;
+	color: var(--color-neutral-700);
+}
+
+.timelineItem__techStack {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+@media (max-width: 640px) {
+	.timelineItem__header {
+		flex-direction: column;
+		gap: 8px;
+	}
+}

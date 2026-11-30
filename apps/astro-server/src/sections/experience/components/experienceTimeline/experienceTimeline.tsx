@@ -51,14 +51,13 @@ function ExperienceTimelineGroup({
 }: ExperienceTimelineGroupProps) {
 	return (
 		<>
-			<li
-				className={clsx(
-					styles.experienceTimeline__yearDivider,
-					"flex flex-col gap-4",
-				)}
-				aria-hidden="true"
-			>
-				<span className={styles.experienceTimeline__yearLabel}>
+			<li className={"flex flex-col gap-4"}>
+				<span
+					className={clsx(
+						styles.experienceTimeline__yearLabel,
+						"flex items-center gap-4",
+					)}
+				>
 					{year}
 				</span>
 				<ol className="flex flex-col gap-8">

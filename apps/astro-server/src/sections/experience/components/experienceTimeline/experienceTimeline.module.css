@@ -1,26 +1,8 @@
-.experienceTimeline {
-	display: flex;
-	gap: 48px;
-	width: 100%;
-	align-items: start;
-}
-
-.experienceTimeline__controls {
-	position: sticky;
-	top: 96px;
-}
-
-.experienceTimeline__list {
-	list-style: none;
-	display: flex;
-	flex-direction: column;
-	gap: 32px;
-}
-
 .experienceTimeline__yearLabel {
-	display: flex;
-	align-items: center;
-	gap: 16px;
+	font-size: var(--text-sm);
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	color: var(--color-neutral-500, var(--color-neutral-400));
 }
 
 .experienceTimeline__yearLabel::after {
@@ -28,13 +10,6 @@
 	flex: 1;
 	height: 1px;
 	background-color: var(--color-neutral-200);
-}
-
-.experienceTimeline__yearLabel {
-	font-size: var(--text-sm);
-	font-weight: 600;
-	letter-spacing: 0.06em;
-	color: var(--color-neutral-500, var(--color-neutral-400));
 }
 
 @media (max-width: 768px) {

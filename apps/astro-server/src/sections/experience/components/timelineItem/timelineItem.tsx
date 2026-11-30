@@ -22,12 +22,19 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
 	const showDetailed = detailLevel === "detailed" || detailLevel === "full";
 
 	return (
-		<li className={styles.timelineItem}>
-			<article className={styles.timelineItem__card}>
-				<header className={styles.timelineItem__header}>
+		<li>
+			<article className="w-full">
+				<header className="flex flex-col sm:flex-row items-start justify-between gap-2 sm:gap-4 mb-2 ">
 					<div>
-						<h3 className={styles.timelineItem__title}>{title}</h3>
-						<p className={styles.timelineItem__organization}>
+						<h3 className={clsx(styles.timelineItem__title)}>
+							{title}
+						</h3>
+						<p
+							className={clsx(
+								styles.timelineItem__organization,
+								"m-0",
+							)}
+						>
 							{organization}
 							{entry.location && (
 								<span className={styles.timelineItem__location}>
@@ -36,7 +43,12 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
 							)}
 						</p>
 					</div>
-					<span className={styles.timelineItem__period}>
+					<span
+						className={clsx(
+							styles.timelineItem__period,
+							"shrink-0 whitespace-nowrap",
+						)}
+					>
 						{entry.period}
 					</span>
 				</header>
@@ -44,7 +56,12 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
 				{showDetailed && (
 					<>
 						{!isWork && entry.honors && (
-							<p className={styles.timelineItem__honors}>
+							<p
+								className={clsx(
+									styles.timelineItem__honors,
+									"m-0 mb-3.5",
+								)}
+							>
 								{entry.honors}
 							</p>
 						)}
@@ -54,7 +71,7 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
 						</p>
 
 						{entry.techStack.length > 0 && (
-							<div className={styles.timelineItem__techStack}>
+							<div className="flex flex-wrap gap-2">
 								{entry.techStack.map((tech) => (
 									<TechIcon
 										key={tech}

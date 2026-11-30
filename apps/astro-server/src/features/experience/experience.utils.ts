@@ -1,35 +1,25 @@
-import type { ExperienceType, TimelineEntry } from "./experience.types";
-
-export function getUniqueFields(entries: TimelineEntry[]): string[] {
-	const fieldSet = new Set<string>();
-
-	for (const entry of entries) {
-		for (const field of entry.fields) {
-			fieldSet.add(field);
-		}
-	}
-
-	return [...fieldSet].sort((a, b) => a.localeCompare(b));
-}
+import type {
+	ExperienceType,
+	TimelineEntriesByYear,
+} from "./experience.types";
 
 export type TimelineFilterOptions = {
 	activeTypes: ReadonlySet<ExperienceType>;
-	activeFields: ReadonlySet<string>;
 };
 
 export function filterTimelineEntries(
-	entries: TimelineEntry[],
-	{ activeTypes, activeFields }: TimelineFilterOptions,
-): TimelineEntry[] {
-	return entries.filter((entry) => {
-		if (!activeTypes.has(entry.type)) {
-			return false;
-		}
+	entriesByYear: TimelineEntriesByYear,
+	{ activeTypes }: TimelineFilterOptions,
+): TimelineEntriesByYear {
+	const filtered: TimelineEntriesByYear = {};
 
-		if (activeFields.size === 0) {
-			return true;
-		}
+	for (const [year, entries] of Object.entries(entriesByYear)) {
+		const matching = entries.filter((entry) => activeTypes.has(entry.type));
 
-		return entry.fields.some((field) => activeFields.has(field));
-	});
+		if (matching.length > 0) {
+			filtered[year] = matching;
+		}
+	}
+
+	return filtered;
 }

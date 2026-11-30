@@ -14,7 +14,6 @@ type BaseTimelineEntry = {
 	startDate: string; // ISO YYYY-MM for deterministic sorting
 	endDate?: string; // Omit for "Present"
 	location?: string;
-	fields: string[]; // e.g., ["Technology", "Biology", "Medical"]
 	summary: string;
 	techStack: string[];
 	highlights: string[];
@@ -35,3 +34,5 @@ export type EducationEntry = BaseTimelineEntry & {
 };
 
 export type TimelineEntry = WorkEntry | EducationEntry;
+
+export type TimelineEntriesByYear = Record<string, TimelineEntry[]>;

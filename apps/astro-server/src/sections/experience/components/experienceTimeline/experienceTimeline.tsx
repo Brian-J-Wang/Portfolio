@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import type React from "react";
 import type {
 	DetailLevel,
@@ -15,13 +16,13 @@ const ExperienceTimeline: React.FC<ExperienceTimelineProps> = ({
 	entriesByYear,
 }) => {
 	return (
-		<div className={styles.experienceTimeline}>
+		<div className="flex gap-6 md:gap-12 w-full items-start">
 			<aside
-				className={styles.experienceTimeline__controls}
+				className="md:sticky md:top-24 flex-[1_1_30%]"
 				aria-label="Experience controls"
 			/>
 
-			<ol className={styles.experienceTimeline__list}>
+			<ol className="list-none flex flex-col gap-8 flex-[1_1_70%] px-8">
 				{Object.entries(entriesByYear).map(([year, entries]) => (
 					<ExperienceTimelineGroup
 						key={year}
@@ -51,13 +52,16 @@ function ExperienceTimelineGroup({
 	return (
 		<>
 			<li
-				className={styles.experienceTimeline__yearDivider}
+				className={clsx(
+					styles.experienceTimeline__yearDivider,
+					"flex flex-col gap-4",
+				)}
 				aria-hidden="true"
 			>
 				<span className={styles.experienceTimeline__yearLabel}>
 					{year}
 				</span>
-				<ol>
+				<ol className="flex flex-col gap-8">
 					{entries.map((entry) => (
 						<TimelineItem
 							key={entry.id}

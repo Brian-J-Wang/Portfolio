@@ -8,7 +8,6 @@
 .experienceTimeline__controls {
 	position: sticky;
 	top: 96px;
-	flex: 1 1 33%;
 }
 
 .experienceTimeline__list {
@@ -16,17 +15,15 @@
 	display: flex;
 	flex-direction: column;
 	gap: 32px;
-	flex: 1 1 66%;
-	padding: 0px 32px;
 }
 
-.experienceTimeline__yearDivider {
+.experienceTimeline__yearLabel {
 	display: flex;
-	
+	align-items: center;
 	gap: 16px;
 }
 
-.experienceTimeline__yearDivider::after {
+.experienceTimeline__yearLabel::after {
 	content: "";
 	flex: 1;
 	height: 1px;

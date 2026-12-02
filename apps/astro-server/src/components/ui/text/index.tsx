@@ -6,8 +6,6 @@ import styles from "./styles.module.css";
 const textVariants = cva(styles.text, {
 	variants: {
 		variant: {
-			heading: styles["text--heading"],
-			subheading: styles["text--subheading"],
 			body: styles["text--body"],
 			bodySm: styles["text--bodySm"],
 			eyebrow: styles["text--eyebrow"],
@@ -18,10 +16,14 @@ const textVariants = cva(styles.text, {
 			soft: styles["text--soft"],
 			muted: styles["text--muted"],
 		},
+		bold: {
+			true: styles["text--bold"],
+		},
 	},
 	defaultVariants: {
 		variant: "body",
 		tone: "default",
+		bold: false,
 	},
 });
 
@@ -36,6 +38,7 @@ function Text<T extends ElementType = "p">({
 	as,
 	variant,
 	tone,
+	bold,
 	className,
 	...props
 }: TextProps<T>) {
@@ -46,7 +49,7 @@ function Text<T extends ElementType = "p">({
 			data-slot="text"
 			data-variant={variant ?? "body"}
 			data-tone={tone ?? "default"}
-			className={clsx(textVariants({ variant, tone }), className)}
+			className={clsx(textVariants({ variant, tone, bold }), className)}
 			{...props}
 		/>
 	);

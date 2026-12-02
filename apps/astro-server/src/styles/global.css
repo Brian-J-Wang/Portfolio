@@ -69,7 +69,6 @@
 	--transition: all 0.2s ease-out;
 
 	/* If you want to use your custom primary instead of Shadcn default, update --primary and --secondary here */
-	
 
 	/* Shadcn Variables */
 	--background: var(--color-neutral-50);
@@ -83,7 +82,7 @@
 	--secondary: var(--color-secondary-500);
 	--secondary-foreground: oklch(20.5% 0 0deg);
 	--muted: oklch(97% 0 0deg);
-	--muted-foreground: oklch(55.6% 0 0deg);
+	--muted-foreground: var(--color-neutral-300);
 	--accent: oklch(97% 0 0deg);
 	--accent-foreground: oklch(20.5% 0 0deg);
 	--destructive: oklch(57.7% 0.245 27.325deg);

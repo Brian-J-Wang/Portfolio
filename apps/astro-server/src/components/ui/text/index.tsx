@@ -34,14 +34,14 @@ type TextProps<T extends ElementType = "p"> = VariantProps<
 	className?: string;
 } & Omit<ComponentPropsWithoutRef<T>, "as" | "className">;
 
-function Text<T extends ElementType = "p">({
+const Text = <T extends ElementType = "p">({
 	as,
 	variant,
 	tone,
 	bold,
 	className,
 	...props
-}: TextProps<T>) {
+}: TextProps<T>) => {
 	const Comp = as ?? "p";
 
 	return (
@@ -53,7 +53,7 @@ function Text<T extends ElementType = "p">({
 			{...props}
 		/>
 	);
-}
+};
 
 export default Text;
 export { textVariants };

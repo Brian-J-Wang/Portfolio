@@ -1,0 +1,49 @@
+.heading {
+	margin: 0;
+	font-weight: 600;
+	line-height: 1.2;
+}
+
+/* Sizes */
+.heading--display {
+	font-size: var(--text-5xl);
+	letter-spacing: -1px;
+	filter: drop-shadow(0px 0px 8px rgba(0, 0, 0, 0.1));
+}
+
+.heading--xl {
+	font-size: var(--text-3xl);
+	letter-spacing: -0.025em;
+}
+
+.heading--lg {
+	font-size: var(--text-2xl);
+	letter-spacing: -0.02em;
+	line-height: 1.25;
+}
+
+.heading--md {
+	font-size: var(--text-xl);
+	letter-spacing: -0.02em;
+	line-height: 1.3;
+}
+
+.heading--sm {
+	font-size: var(--text-base);
+	font-weight: 700;
+	letter-spacing: -0.015em;
+	line-height: 1.35;
+}
+
+/* Tones */
+.heading--default {
+	color: var(--foreground);
+}
+
+.heading--accent {
+	color: var(--secondary);
+}
+
+.heading--soft {
+	color: var(--foreground-soft);
+}

@@ -5,6 +5,7 @@ import ConcaveRadius from "@/components/concaveRadius/concaveRadius";
 import TechIcon from "@/components/techIcon/techIcon";
 import type { ProjectData } from "@/features/projects/project.types";
 import IconLink from "@/components/IconLink/IconLink";
+import Text from "@/components/ui/text";
 
 type ProjectCardProps = {
 	projectData: ProjectData;
@@ -44,13 +45,23 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ projectData }) => {
 			: undefined;
 
 	return (
-		<div className={styles.projectCard}>
-			<div className={styles.projectCard__background} />
+		<div
+			className={clsx(
+				styles.projectCard,
+				"flex flex-col justify-end relative overflow-hidden w-full h-full min-h-0",
+			)}
+		>
+			<div
+				className={clsx(
+					styles.projectCard__background,
+					"absolute top-0 left-0 w-full h-full z-0",
+				)}
+			/>
 			<div className="relative z-10 w-full">
 				<div className="flex justify-between items-center">
 					<div
 						ref={titleContainerRef}
-						className={styles.projectCard__titleWrapper}
+						className="flex-1 min-w-0 overflow-hidden"
 					>
 						<h3
 							ref={titleRef}
@@ -59,6 +70,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ projectData }) => {
 								styles.projectCard__title,
 								overflowDistance > 0 &&
 									styles["projectCard__title--marquee"],
+								"inline-block whitespace-nowrap px-6",
 							)}
 						>
 							{projectData.name}
@@ -70,7 +82,12 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ projectData }) => {
 								anchor="bottomRight"
 								className="absolute bottom-0 -left-4"
 							/>
-							<div className={styles.projectCard__links}>
+							<div
+								className={clsx(
+									styles.projectCard__links,
+									"flex justify-end gap-1.5 p-2",
+								)}
+							>
 								{projectData.links.map((link) => (
 									<IconLink
 										key={link.href}
@@ -83,7 +100,9 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ projectData }) => {
 					)}
 				</div>
 
-				<div className={styles.projectCard__body}>
+				<div
+					className={clsx(styles.projectCard__body, "pt-6 px-8 pb-6")}
+				>
 					<div className="flex flex-col justify-between">
 						<div>
 							<div className="flex flex-wrap gap-1.5 mb-3">
@@ -97,9 +116,14 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ projectData }) => {
 									/>
 								))}
 							</div>
-							<p className={styles.projectCard__description}>
+							<Text
+								tone="soft"
+								className={clsx(
+									styles.projectCard__description,
+								)}
+							>
 								{projectData.description}
-							</p>
+							</Text>
 						</div>
 					</div>
 				</div>

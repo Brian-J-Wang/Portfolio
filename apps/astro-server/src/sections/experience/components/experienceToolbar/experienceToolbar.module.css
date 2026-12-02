@@ -3,7 +3,7 @@
 	font-weight: 600;
 	text-transform: uppercase;
 	letter-spacing: 0.06em;
-	color: var(--color-neutral-500, var(--color-neutral-400));
+	color: var(--foreground-muted);
 }
 
 .experienceToolbar__group {
@@ -16,7 +16,7 @@
 	font-size: var(--text-sm);
 	font-weight: 500;
 	text-transform: capitalize;
-	color: var(--color-neutral-600);
+	color: var(--foreground-soft);
 	background-color: transparent;
 	border: none;
 	border-radius: 8px;
@@ -27,7 +27,7 @@
 }
 
 .experienceToolbar__button:hover {
-	color: var(--color-neutral-900);
+	color: var(--foreground);
 }
 
 .experienceToolbar__button--active {

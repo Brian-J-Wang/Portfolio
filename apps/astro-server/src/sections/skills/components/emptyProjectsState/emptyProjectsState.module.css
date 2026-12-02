@@ -12,12 +12,12 @@
 .emptyState__title {
 	font-size: var(--text-lg);
 	font-weight: 500;
-	color: var(--color-neutral-700);
+	color: var(--foreground);
 }
 
 .emptyState__description {
 	font-size: var(--text-sm);
-	color: var(--color-neutral-500);
+	color: var(--foreground-soft);
 }
 
 .emptyState__button {

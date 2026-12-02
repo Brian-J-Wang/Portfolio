@@ -16,7 +16,7 @@
 .sidebar__categoryTitle {
 	font-size: var(--text-sm);
 	font-weight: 600;
-	color: var(--color-neutral-500);
+	color: var(--foreground-muted);
 	text-transform: uppercase;
 	letter-spacing: 0.05em;
 }

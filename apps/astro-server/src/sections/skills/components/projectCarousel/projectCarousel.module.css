@@ -18,7 +18,7 @@
 	min-height: 0;
 	padding: 28px 24px;
 	text-decoration: none;
-	color: var(--color-neutral-900);
+	color: var(--foreground);
 	cursor: pointer;
 	transition: border-color 0.2s ease;
 }
@@ -37,7 +37,7 @@
 	border-radius: 50%;
 	background: transparent;
 	border: 1.5px dotted var(--color-neutral-300);
-	color: var(--color-neutral-500);
+	color: var(--foreground-soft);
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -64,7 +64,7 @@
 
 .exploreCard__desc {
 	font-size: var(--text-base);
-	color: var(--color-neutral-600);
+	color: var(--foreground-soft);
 	max-width: 420px;
 	margin-bottom: 16px;
 	line-height: 1.5;

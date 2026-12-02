@@ -7,6 +7,7 @@ import type {
 	TimelineEntry,
 } from "@/features/experience/experience.types";
 import styles from "./timelineItem.module.css";
+import Text from "@/components/ui/text";
 
 type TimelineItemProps = {
 	entry: TimelineEntry;
@@ -34,42 +35,30 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
 			<article className="w-full">
 				<header className="flex flex-col sm:flex-row items-start justify-between gap-2 sm:gap-4 mb-2 ">
 					<div>
-						<h3 className={styles.timelineItem__title}>{title}</h3>
-						<p
-							className={clsx(
-								styles.timelineItem__organization,
-								"m-0",
-							)}
-						>
+						<Text as="h3" bold>
+							{title}
+						</Text>
+						<Text tone="soft">
 							{organization}
+							{` · `}
 							{entry.location && (
-								<span className={styles.timelineItem__location}>
-									&nbsp;·&nbsp;{entry.location}
-								</span>
+								<Text as="span" tone="muted">
+									{entry.location}
+								</Text>
 							)}
-						</p>
+						</Text>
 					</div>
-					<span
-						className={clsx(
-							styles.timelineItem__period,
-							"shrink-0 whitespace-nowrap",
-						)}
-					>
+					<Text tone="soft" className="shrink-0 whitespace-nowrap">
 						{entry.period}
-					</span>
+					</Text>
 				</header>
 
 				{showDetailed && (
 					<div id={`timeline-details-${entry.id}`}>
 						{!isWork && entry.honors && (
-							<p
-								className={clsx(
-									styles.timelineItem__honors,
-									"m-0 mb-3.5",
-								)}
-							>
+							<Text tone="soft" className="m-0 mb-3.5">
 								{entry.honors}
-							</p>
+							</Text>
 						)}
 
 						{entry.techStack.length > 0 && (
@@ -86,19 +75,14 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
 							</div>
 						)}
 
-						<p className={clsx(styles.timelineItem__summary)}>
-							{entry.summary}
-						</p>
+						<Text tone="soft">{entry.summary}</Text>
 
 						{showFull && entry.highlights.length > 0 && (
 							<ul className="list-none flex flex-col gap-2 m-0 p-0 mb-3">
 								{entry.highlights.map((highlight) => (
 									<li
 										key={highlight}
-										className={clsx(
-											styles.timelineItem__highlight,
-											"flex items-start gap-3",
-										)}
+										className="flex items-start gap-3"
 									>
 										<span
 											className={clsx(
@@ -107,7 +91,9 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
 											)}
 											aria-hidden="true"
 										/>
-										<span>{highlight}</span>
+										<Text as="span" tone="soft">
+											{highlight}
+										</Text>
 									</li>
 								))}
 							</ul>

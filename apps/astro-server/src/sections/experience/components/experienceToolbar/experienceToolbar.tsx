@@ -3,11 +3,7 @@ import type React from "react";
 import type { DetailLevel } from "@/features/experience/experience.types";
 import styles from "./experienceToolbar.module.css";
 
-const DETAIL_OPTIONS: { value: DetailLevel; label: string }[] = [
-	{ value: "compact", label: "Compact" },
-	{ value: "detailed", label: "Detailed" },
-	{ value: "full", label: "Full" },
-];
+const detailOptions: DetailLevel[] = ["compact", "detailed", "full"];
 
 type ExperienceToolbarProps = {
 	detailLevel: DetailLevel;
@@ -19,7 +15,7 @@ const ExperienceToolbar: React.FC<ExperienceToolbarProps> = ({
 	onDetailLevelChange,
 }) => {
 	return (
-		<div className="flex flex-col gap-3">
+		<div className="flex flex-col gap-3 pl-8">
 			<span className={styles.experienceToolbar__label}>
 				Detail Level
 			</span>
@@ -31,16 +27,16 @@ const ExperienceToolbar: React.FC<ExperienceToolbarProps> = ({
 					"flex flex-wrap gap-1 p-1",
 				)}
 			>
-				{DETAIL_OPTIONS.map((option) => {
-					const isActive = detailLevel === option.value;
+				{detailOptions.map((option) => {
+					const isActive = detailLevel === option;
 
 					return (
 						<button
-							key={option.value}
+							key={option}
 							type="button"
 							role="radio"
 							aria-checked={isActive}
-							onClick={() => onDetailLevelChange(option.value)}
+							onClick={() => onDetailLevelChange(option)}
 							className={clsx(
 								styles.experienceToolbar__button,
 								isActive &&
@@ -48,7 +44,7 @@ const ExperienceToolbar: React.FC<ExperienceToolbarProps> = ({
 								"flex-1 px-3 py-1.5 text-center",
 							)}
 						>
-							{option.label}
+							{option}
 						</button>
 					);
 				})}

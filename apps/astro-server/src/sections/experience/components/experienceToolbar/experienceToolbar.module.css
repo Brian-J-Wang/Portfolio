@@ -15,6 +15,7 @@
 .experienceToolbar__button {
 	font-size: var(--text-sm);
 	font-weight: 500;
+	text-transform: capitalize;
 	color: var(--color-neutral-600);
 	background-color: transparent;
 	border: none;

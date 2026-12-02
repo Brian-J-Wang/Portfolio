@@ -96,7 +96,7 @@ function ExperienceTimelineGroup({
 			>
 				{year}
 			</span>
-			<ol className="flex flex-col gap-8">
+			<ol className="flex flex-col gap-6">
 				{entries.map((entry) => (
 					<TimelineItem
 						key={entry.id}

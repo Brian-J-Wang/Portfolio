@@ -9,7 +9,7 @@
 .experienceToolbar__group {
 	border: 1px solid var(--color-neutral-200);
 	border-radius: 10px;
-	background-color: var(--color-neutral-100, rgba(0, 0, 0, 0.03));
+	background-color: var(--color-white);
 }
 
 .experienceToolbar__button {

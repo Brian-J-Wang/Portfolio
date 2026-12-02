@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import { ChevronDown, ChevronUp, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import type React from "react";
 import TechIcon from "@/components/techIcon/techIcon";
 import type {
@@ -28,13 +28,6 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
 	const showDetailed =
 		effectiveLevel === "detailed" || effectiveLevel === "full";
 	const showFull = effectiveLevel === "full";
-
-	const hasFullOnlyContent =
-		entry.highlights.length > 0 || (entry.links?.length ?? 0) > 0;
-	const canExpand =
-		detailLevel === "compact" ||
-		(detailLevel === "detailed" && hasFullOnlyContent);
-	const detailsId = `timeline-details-${entry.id}`;
 
 	return (
 		<li>
@@ -67,7 +60,7 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
 				</header>
 
 				{showDetailed && (
-					<div id={detailsId}>
+					<div id={`timeline-details-${entry.id}`}>
 						{!isWork && entry.honors && (
 							<p
 								className={clsx(
@@ -93,12 +86,7 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
 							</div>
 						)}
 
-						<p
-							className={clsx(
-								styles.timelineItem__summary,
-								showFull && "mb-3",
-							)}
-						>
+						<p className={clsx(styles.timelineItem__summary)}>
 							{entry.summary}
 						</p>
 
@@ -145,28 +133,6 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
 							</div>
 						)}
 					</div>
-				)}
-
-				{onToggleExpand && canExpand && (
-					<button
-						type="button"
-						aria-expanded={isExpanded}
-						aria-controls={detailsId}
-						onClick={() => onToggleExpand(entry.id)}
-						className={clsx(
-							styles.timelineItem__toggle,
-							"inline-flex items-center gap-1 mt-2 p-0",
-						)}
-					>
-						<span>
-							{isExpanded ? "Show less" : "Show full details"}
-						</span>
-						{isExpanded ? (
-							<ChevronUp size={14} />
-						) : (
-							<ChevronDown size={14} />
-						)}
-					</button>
 				)}
 			</article>
 		</li>

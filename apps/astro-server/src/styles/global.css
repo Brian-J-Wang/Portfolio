@@ -72,7 +72,9 @@
 
 	/* Shadcn Variables */
 	--background: var(--color-neutral-50);
-	--foreground: var(--color-primary-700);
+	--foreground: var(--color-neutral-800);
+	--foreground-soft: var(--color-neutral-600);
+	--foreground-muted: var(--color-neutral-400);
 	--card: oklch(100% 0 0deg);
 	--card-foreground: oklch(14.5% 0 0deg);
 	--popover: oklch(100% 0 0deg);
@@ -82,7 +84,8 @@
 	--secondary: var(--color-secondary-500);
 	--secondary-foreground: oklch(20.5% 0 0deg);
 	--muted: oklch(97% 0 0deg);
-	--muted-foreground: var(--color-neutral-300);
+	/* For comapatibility with future shadcn css components that are added */
+	--muted-foreground: var(--foreground-muted);
 	--accent: oklch(97% 0 0deg);
 	--accent-foreground: oklch(20.5% 0 0deg);
 	--destructive: oklch(57.7% 0.245 27.325deg);

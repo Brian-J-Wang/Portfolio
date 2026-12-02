@@ -20,13 +20,12 @@ export const timelineEntries: TimelineEntriesByYear = {
 			id: "edu-bs-biology",
 			type: "education",
 			degree: "Bachelor of Science in Biology",
-			institution: "Stony University",
+			institution: "Stony Brook University",
 			period: "2020 – 2024",
 			startDate: "2020-09",
 			endDate: "2024-05",
-			location: "On-site",
-			summary:
-				"Completed undergraduate studies in biological sciences with a foundation in experimental research, data analysis, and scientific methodology.",
+			location: "Stony Brook, NY",
+			summary: "",
 			techStack: [],
 			highlights: [],
 		},
@@ -42,7 +41,7 @@ export const timelineEntries: TimelineEntriesByYear = {
 			endDate: "2023-08",
 			location: "Staten Island, NY",
 			summary:
-				"Provided pre-hospital emergency medical care, patient transport, and rapid clinical assessment in high-pressure environments.",
+				"I worked as an EMT for Richmond County Ambulance, where I performed patient transportation and provided emergency medical care to patients in high-pressure environments.",
 			techStack: [],
 			highlights: [],
 		},
@@ -57,8 +56,7 @@ export const timelineEntries: TimelineEntriesByYear = {
 			startDate: "2025-01",
 			endDate: "2026-06",
 			location: "Online",
-			summary:
-				"Completed undergraduate computer science coursework covering data structures, algorithms, software engineering, and systems design.",
+			summary: "",
 			techStack: [],
 			highlights: [],
 		},
@@ -71,7 +69,7 @@ export const timelineEntries: TimelineEntriesByYear = {
 			startDate: "2025-10",
 			location: "New York City, NY",
 			summary:
-				"Supported ophthalmic clinical operations, patient intake, diagnostic testing, and electronic health record documentation.",
+				"I worked as a medical assistant in Dr. Roberts Ophthalmology office, where I performed diagnostic tests, patient intake, and electronic health record documentation.",
 			techStack: [],
 			highlights: [],
 		},
@@ -86,7 +84,7 @@ export const timelineEntries: TimelineEntriesByYear = {
 			startDate: "2026-04",
 			location: "Remote",
 			summary:
-				"Designed and deployed full-stack web applications for small businesses and personal projects, handling everything from design to deployment.",
+				"I build and design full-stack web applications for small businesses and personal projects, handling everything from design mockups to production.",
 			highlights: [
 				"Delivered client projects end-to-end, from design mockups to production",
 				"Containerized apps with Docker and deployed to cloud via CI/CD pipelines",
@@ -103,8 +101,7 @@ export const timelineEntries: TimelineEntriesByYear = {
 			startDate: "2026-07",
 			endDate: "2027-06",
 			location: "Online",
-			summary:
-				"Pursuing graduate studies in computer science focused on advanced software architecture, distributed systems, and applied computing.",
+			summary: "",
 			techStack: [],
 			highlights: [],
 		},

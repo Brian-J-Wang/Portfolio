@@ -6,10 +6,10 @@ import styles from "./footer.module.css";
 ---
 
 <footer
-	class={clsx("flex flex-col items-center py-24 w-full dark", styles.footer)}>
+	class={clsx("dark flex w-full flex-col items-center py-24", styles.footer)}>
 	<div
-		class="flex flex-row justify-between w-full max-w-(--max-page-width) pl-(--page-margins)">
-		<div class="flex flex-col gap-1 mr-auto">
+		class="flex w-full max-w-(--max-page-width) flex-row justify-between pl-(--page-margins)">
+		<div class="mr-auto flex flex-col gap-1">
 			<Heading as="h3" size="xl" tone="default">
 				Looking to hire a
 			</Heading>

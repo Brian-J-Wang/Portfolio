@@ -1,5 +1,14 @@
 .contactForm {
-	background-color: var(--foreground);
-	color: var(--background);
+	--background: var(--color-neutral-50);
+	--foreground: var(--color-neutral-800);
+	--foreground-soft: var(--color-neutral-600);
+	--foreground-muted: var(--color-neutral-400);
+	--muted-foreground: var(--foreground-muted);
+	--border: var(--color-neutral-200);
+	--input: oklch(92.2% 0 0deg);
+	--ring: oklch(70.8% 0 0deg);
+
+	background-color: var(--card-light, oklch(100% 0 0deg));
+	color: var(--foreground);
 	border-radius: var(--radius-xl);
 }

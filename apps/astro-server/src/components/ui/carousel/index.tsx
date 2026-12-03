@@ -122,8 +122,7 @@ function Carousel({
 				scrollNext,
 				canScrollPrev,
 				canScrollNext,
-			}}
-		>
+			}}>
 			<div
 				onKeyDownCapture={handleKeyDown}
 				className={`${styles["carousel"]} ${className ?? ""}`.trim()}
@@ -131,8 +130,7 @@ function Carousel({
 				aria-roledescription="carousel"
 				data-slot="carousel"
 				aria-orientation={orientation}
-				{...props}
-			>
+				{...props}>
 				{children}
 			</div>
 		</CarouselContext.Provider>
@@ -146,8 +144,7 @@ function CarouselContent({ ...props }: ComponentProps<"div">) {
 		<div
 			ref={carouselRef}
 			data-slot="carousel-content"
-			className={styles["carousel-content"]}
-		>
+			className={styles["carousel-content"]}>
 			<div {...props} />
 		</div>
 	);
@@ -181,8 +178,7 @@ function CarouselPrevious({
 			className={`${styles["carousel-previous"]} ${className ?? ""}`.trim()}
 			disabled={!canScrollPrev}
 			onClick={scrollPrev}
-			{...props}
-		>
+			{...props}>
 			<ArrowLeft />
 			<span className="sr-only">Previous slide</span>
 		</Button>
@@ -205,8 +201,7 @@ function CarouselNext({
 			className={`${styles["carousel-next"]} ${className ?? ""}`.trim()}
 			disabled={!canScrollNext}
 			onClick={scrollNext}
-			{...props}
-		>
+			{...props}>
 			<ArrowRight />
 			<span className="sr-only">Next slide</span>
 		</Button>

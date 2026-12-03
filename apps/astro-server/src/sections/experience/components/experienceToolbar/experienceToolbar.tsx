@@ -25,8 +25,7 @@ const ExperienceToolbar: React.FC<ExperienceToolbarProps> = ({
 				className={clsx(
 					styles.experienceToolbar__group,
 					"flex flex-wrap gap-1 p-1",
-				)}
-			>
+				)}>
 				{detailOptions.map((option) => {
 					const isActive = detailLevel === option;
 
@@ -42,8 +41,7 @@ const ExperienceToolbar: React.FC<ExperienceToolbarProps> = ({
 								isActive &&
 									styles["experienceToolbar__button--active"],
 								"flex-1 px-3 py-1.5 text-center",
-							)}
-						>
+							)}>
 							{option}
 						</button>
 					);

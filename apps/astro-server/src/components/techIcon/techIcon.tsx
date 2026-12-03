@@ -68,8 +68,7 @@ const TechIcon: React.FC<TechIconProps> = ({
 				"gap-2 items-center rounded-xs",
 				className,
 			)}
-			onClick={onClick}
-		>
+			onClick={onClick}>
 			{iconOverride ? (
 				<img
 					src={`${iconOverride}`}

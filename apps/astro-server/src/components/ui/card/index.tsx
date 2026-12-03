@@ -72,8 +72,7 @@ function Card({ className, children, ...props }: ComponentProps<"div">) {
 			<div
 				data-slot="card"
 				className={clsx(styles.card, className)}
-				{...props}
-			>
+				{...props}>
 				{children}
 			</div>
 		);
@@ -85,8 +84,7 @@ function Card({ className, children, ...props }: ComponentProps<"div">) {
 				data-slot="card"
 				data-inset-anchor={activeAnchor}
 				className={clsx(styles.card, styles["card--masked"], className)}
-				{...props}
-			>
+				{...props}>
 				{cardChildren}
 			</div>
 			<div
@@ -96,8 +94,7 @@ function Card({ className, children, ...props }: ComponentProps<"div">) {
 					styles.card__inset,
 					styles[`card__inset--${activeAnchor}`],
 					insetElement.props.className,
-				)}
-			>
+				)}>
 				{insetElement.props.children}
 			</div>
 		</div>

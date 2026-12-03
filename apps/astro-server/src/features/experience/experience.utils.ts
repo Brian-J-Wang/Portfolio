@@ -1,7 +1,4 @@
-import type {
-	ExperienceType,
-	TimelineEntriesByYear,
-} from "./experience.types";
+import type { ExperienceType, TimelineEntriesByYear } from "./experience.types";
 
 export type TimelineFilterOptions = {
 	activeTypes: ReadonlySet<ExperienceType>;

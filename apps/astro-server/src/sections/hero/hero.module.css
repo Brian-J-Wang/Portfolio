@@ -1,20 +1,23 @@
-.hero {
-	--border-radius: 16px;
-	--content-padding: 32px;
-}
-
-.hero__container {
+.container {
 	background: linear-gradient(290deg, #4b6cb7 0%, #182848 100%);
-	border-radius: var(--border-radius);
-	border-bottom-right-radius: 0px;
+	border: 0;
+	border-bottom-right-radius: 0;
 	overflow: hidden;
 }
 
-.hero__profileImage {
-	flex: 1;
-	height: 100%;
+.heading {
+	text-align: left;
+	font-size: var(--text-7xl);
+	line-height: 1;
+}
+
+.message {
+	color: white;
+}
+
+.profileImage {
 	object-fit: cover;
-	object-position: calc(30%) 50%;
+	object-position: 30% 50%;
 }
 
 .heroContent {

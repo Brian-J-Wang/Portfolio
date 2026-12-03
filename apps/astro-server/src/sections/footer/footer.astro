@@ -1,14 +1,19 @@
 ---
+import clsx from "clsx";
 import ContactForm from "@/components/contactForm/contactForm";
+import Heading from "@/components/ui/heading";
+import styles from "./footer.module.css";
 ---
 
-<footer class="flex flex-col items-center bg-background m-0 py-24 w-full dark">
+<footer
+	class={clsx("flex flex-col items-center py-24 w-full dark", styles.footer)}>
 	<div
-		class="flex flex-row justify-between w-full max-w-(--max-page-width) pl-(--page-margins)"
-	>
-		<div class="flex flex-col mr-auto">
-			<h3 class="font-medium mb-1 text-neutral-50">Looking to hire a</h3>
-			<h2 class="m-0 text-secondary">Developer?</h2>
+		class="flex flex-row justify-between w-full max-w-(--max-page-width) pl-(--page-margins)">
+		<div class="flex flex-col gap-1 mr-auto">
+			<Heading as="h3" size="xl" tone="default">
+				Looking to hire a
+			</Heading>
+			<Heading as="h2" size="display" tone="accent">Developer?</Heading>
 		</div>
 		<ContactForm />
 	</div>

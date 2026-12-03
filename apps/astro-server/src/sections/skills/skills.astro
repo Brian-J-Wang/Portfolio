@@ -1,4 +1,5 @@
 ---
+import Section from "@/components/section/section";
 import SkillDisplay from "./components/display";
 import { getProjects } from "@/features/projects/project.server";
 import type { Project } from "@/features/projects/project.types";
@@ -9,6 +10,6 @@ const projects: Project[] = await getProjects().catch((error) => {
 });
 ---
 
-<section>
+<Section>
 	<SkillDisplay client:load projects={projects} />
-</section>
+</Section>

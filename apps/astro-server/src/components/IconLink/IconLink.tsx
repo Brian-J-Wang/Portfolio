@@ -32,8 +32,7 @@ const IconLink: React.FC<LinkProps> = ({ href, type }) => {
 		<a
 			className="w-11 h-11 p-2.5 rounded-full select-none transition-colors hover:bg-neutral-100"
 			href={href}
-			target="_blank"
-		>
+			target="_blank">
 			<img className="w-full h-full" src={src.src} alt={alt} />
 		</a>
 	);

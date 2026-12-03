@@ -13,8 +13,7 @@ const Section = ({ children, className }: SectionProps) => {
 				"flex flex-row justify-center",
 				styles.section,
 				className,
-			)}
-		>
+			)}>
 			{children}
 		</section>
 	);

@@ -45,8 +45,7 @@ const ExperienceTimeline: React.FC<ExperienceTimelineProps> = ({
 		<div className="flex flex-col md:flex-row gap-6 md:gap-12 w-full items-start">
 			<aside
 				className="w-full md:w-auto md:sticky md:top-24 flex-[1_1_30%]"
-				aria-label="Experience controls"
-			>
+				aria-label="Experience controls">
 				<ExperienceToolbar
 					detailLevel={detailLevel}
 					onDetailLevelChange={handleDetailLevelChange}
@@ -92,8 +91,7 @@ function ExperienceTimelineGroup({
 				className={clsx(
 					styles.experienceTimeline__yearLabel,
 					"flex items-center gap-4",
-				)}
-			>
+				)}>
 				{year}
 			</span>
 			<ol className="flex flex-col gap-6">

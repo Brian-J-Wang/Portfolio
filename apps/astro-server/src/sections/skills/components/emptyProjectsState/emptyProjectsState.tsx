@@ -13,8 +13,7 @@ const EmptyProjectsState: React.FC<EmptyProjectsStateProps> = ({
 			className={clsx(
 				"flex flex-col items-center gap-4 py-12 px-6",
 				styles.emptyState,
-			)}
-		>
+			)}>
 			<div className="flex flex-col gap-1">
 				<p className={styles.emptyState__title}>
 					No projects match the selected skills.
@@ -26,8 +25,7 @@ const EmptyProjectsState: React.FC<EmptyProjectsStateProps> = ({
 			<button
 				type="button"
 				onClick={onClearFilters}
-				className={clsx("px-4 py-1.5", styles.emptyState__button)}
-			>
+				className={clsx("px-4 py-1.5", styles.emptyState__button)}>
 				Clear all filters
 			</button>
 		</div>

@@ -21,14 +21,12 @@ const ProjectCarousel: React.FC<ProjectCarouselProps> = ({ projects }) => {
 			orientation="vertical"
 			opts={{
 				align: "start",
-			}}
-		>
+			}}>
 			<CarouselContent className="h-240">
 				{projects.map((project) => (
 					<CarouselItem
 						key={project.node_id}
-						className={styles.carouselItem}
-					>
+						className={styles.carouselItem}>
 						<ProjectCard projectData={project.project_metadata} />
 					</CarouselItem>
 				))}
@@ -37,8 +35,7 @@ const ProjectCarousel: React.FC<ProjectCarouselProps> = ({ projects }) => {
 					<a
 						href="/projects"
 						className={styles.exploreCard}
-						aria-label="View all projects in the archive"
-					>
+						aria-label="View all projects in the archive">
 						<h3 className={styles.exploreCard__title}>
 							Explore More Projects
 						</h3>
@@ -95,8 +92,7 @@ const CarouselPagination: React.FC = () => {
 		<div
 			className={styles.pagination}
 			role="tablist"
-			aria-label="Project carousel pagination"
-		>
+			aria-label="Project carousel pagination">
 			{scrollSnaps.map((_, index) => {
 				const isSelected = selectedIndex === index;
 				return (

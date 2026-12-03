@@ -121,14 +121,12 @@ function FieldSeparator({
 			data-slot="field-separator"
 			data-content={!!children}
 			className={`${styles["field-separator"]} ${className ?? ""}`.trim()}
-			{...props}
-		>
+			{...props}>
 			<Separator />
 			{children && (
 				<span
 					className={styles["field-separator-content"]}
-					data-slot="field-separator-content"
-				>
+					data-slot="field-separator-content">
 					{children}
 				</span>
 			)}
@@ -176,8 +174,7 @@ function FieldError({
 			role="alert"
 			data-slot="field-error"
 			className={`${styles["field-error"]} ${className ?? ""}`.trim()}
-			{...props}
-		>
+			{...props}>
 			{content}
 		</div>
 	);

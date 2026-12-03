@@ -33,8 +33,7 @@ const ParallaxFrame: React.FC<ParallaxFrameProps> = ({
 					x: 0,
 					y: 0,
 				},
-			}}
-		>
+			}}>
 			<div {...props} ref={frame}>
 				{children}
 			</div>

@@ -35,8 +35,7 @@ const ContactForm = () => {
 				styles.contactForm,
 			)}
 			onSubmit={handleSubmit(handleSend)}
-			autoComplete="off"
-		>
+			autoComplete="off">
 			<FieldGroup>
 				<FieldGroupTitle>Send a Message</FieldGroupTitle>
 				<Field>

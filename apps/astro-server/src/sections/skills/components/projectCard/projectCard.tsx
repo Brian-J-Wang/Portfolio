@@ -49,8 +49,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ projectData }) => {
 			className={clsx(
 				styles.projectCard,
 				"flex flex-col justify-end relative overflow-hidden w-full h-full min-h-0",
-			)}
-		>
+			)}>
 			<div
 				className={clsx(
 					styles.projectCard__background,
@@ -61,8 +60,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ projectData }) => {
 				<div className="flex justify-between items-center">
 					<div
 						ref={titleContainerRef}
-						className="flex-1 min-w-0 overflow-hidden"
-					>
+						className="flex-1 min-w-0 overflow-hidden">
 						<h3
 							ref={titleRef}
 							style={marqueeStyle}
@@ -71,8 +69,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ projectData }) => {
 								overflowDistance > 0 &&
 									styles["projectCard__title--marquee"],
 								"inline-block whitespace-nowrap px-6",
-							)}
-						>
+							)}>
 							{projectData.name}
 						</h3>
 					</div>
@@ -86,8 +83,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ projectData }) => {
 								className={clsx(
 									styles.projectCard__links,
 									"flex justify-end gap-1.5 p-2",
-								)}
-							>
+								)}>
 								{projectData.links.map((link) => (
 									<IconLink
 										key={link.href}
@@ -101,8 +97,10 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ projectData }) => {
 				</div>
 
 				<div
-					className={clsx(styles.projectCard__body, "pt-6 px-8 pb-6")}
-				>
+					className={clsx(
+						styles.projectCard__body,
+						"pt-6 px-8 pb-6",
+					)}>
 					<div className="flex flex-col justify-between">
 						<div>
 							<div className="flex flex-wrap gap-1.5 mb-3">
@@ -120,8 +118,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ projectData }) => {
 								tone="soft"
 								className={clsx(
 									styles.projectCard__description,
-								)}
-							>
+								)}>
 								{projectData.description}
 							</Text>
 						</div>

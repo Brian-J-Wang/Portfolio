@@ -5,6 +5,7 @@ When to use Tailwindcss vs CSS modules:
 	- if you're not sure, use css modules
 
 Use the provided ui components whenever applicable.
+Whenever creating or updating a component, convert relevant `<p>` tags to use the `<Text>` UI component (`@/components/ui/text`) whenever applicable.
 
 Make as little change as possible, while also fulfilling the prompt.
 

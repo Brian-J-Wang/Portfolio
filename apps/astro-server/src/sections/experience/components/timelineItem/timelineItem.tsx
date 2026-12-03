@@ -82,8 +82,7 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
 								{entry.highlights.map((highlight) => (
 									<li
 										key={highlight}
-										className="flex items-start gap-3"
-									>
+										className="flex items-start gap-3">
 										<span
 											className={clsx(
 												styles.timelineItem__bullet,
@@ -110,8 +109,7 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
 										className={clsx(
 											styles.timelineItem__link,
 											"inline-flex items-center gap-1.5",
-										)}
-									>
+										)}>
 										<span>{link.label}</span>
 										<ExternalLink size={14} />
 									</a>

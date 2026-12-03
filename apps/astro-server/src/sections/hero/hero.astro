@@ -1,9 +1,8 @@
 ---
+import Section from "@/components/section/section";
 import HeroCard from "./heroCard";
-import styles from "./hero.module.css";
-import { clsx } from "clsx";
 ---
 
-<section class={clsx("h-180 flex-row gap-8", styles.hero)}>
+<Section className="h-180 flex-row gap-8">
 	<HeroCard client:load />
-</section>
+</Section>

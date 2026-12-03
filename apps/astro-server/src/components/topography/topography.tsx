@@ -72,15 +72,20 @@ function createProgram(
 	return program;
 }
 
-export default function Topography({
+const DEFAULT_BG_COLOR: [number, number, number] = [1.0, 0.988, 0.98]; // #fffcfa (--color-neutral-50)
+const DEFAULT_LINE_COLOR: [number, number, number] = [0.902, 0.89, 0.882]; // #e6e3e1 (--color-neutral-100)
+
+const Topography = ({
 	className,
-	bgColor = [1.0, 0.988, 0.98], // #fffcfa (--color-neutral-50)
-	lineColor = [0.902, 0.89, 0.882], // #e6e3e1 (--color-neutral-100)
+	bgColor = DEFAULT_BG_COLOR,
+	lineColor = DEFAULT_LINE_COLOR,
 	scale = 16,
 	levels = 10,
 	lineWidth = 0.5,
-}: TopographyProps) {
+}: TopographyProps) => {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
+	const [bgR, bgG, bgB] = bgColor;
+	const [lineR, lineG, lineB] = lineColor;
 
 	useEffect(() => {
 		const canvas = canvasRef.current;
@@ -129,8 +134,8 @@ export default function Topography({
 		const uLineWidth = gl.getUniformLocation(program, "u_lineWidth");
 
 		// Interactive state with smooth damping
-		let targetScroll = window.scrollY;
-		let currentScroll = window.scrollY;
+		let targetScroll = window.scrollY / 10;
+		let currentScroll = window.scrollY / 10;
 
 		const handleScroll = () => {
 			targetScroll = window.scrollY / 10;
@@ -163,8 +168,8 @@ export default function Topography({
 
 			gl.uniform2f(uResolution, canvas.clientWidth, canvas.clientHeight);
 			gl.uniform1f(uScroll, currentScroll);
-			gl.uniform3f(uBgColor, bgColor[0], bgColor[1], bgColor[2]);
-			gl.uniform3f(uLineColor, lineColor[0], lineColor[1], lineColor[2]);
+			gl.uniform3f(uBgColor, bgR, bgG, bgB);
+			gl.uniform3f(uLineColor, lineR, lineG, lineB);
 			gl.uniform1f(uScale, scale);
 			gl.uniform1f(uLevels, levels);
 			gl.uniform1f(
@@ -187,7 +192,7 @@ export default function Topography({
 			gl.deleteVertexArray(vao);
 			gl.deleteProgram(program);
 		};
-	}, [bgColor, lineColor, scale, levels, lineWidth]);
+	}, [bgR, bgG, bgB, lineR, lineG, lineB, scale, levels, lineWidth]);
 
 	return (
 		<div className={clsx(styles.container, className)}>
@@ -198,4 +203,6 @@ export default function Topography({
 			/>
 		</div>
 	);
-}
+};
+
+export default Topography;

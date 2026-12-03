@@ -133,8 +133,9 @@ float ridgedFbm(vec3 p) {
 }
 
 void main() {
-	// Display-size independent coordinates (in CSS pixels normalized to a fixed 2000px reference)
-	vec2 pos = (v_uv * u_resolution) / 2000.0;
+	// Top-left anchored, display-size independent coordinates (in CSS pixels normalized to a fixed 2000px reference)
+	vec2 pixelCoord = vec2(v_uv.x, 1.0 - v_uv.y) * u_resolution;
+	vec2 pos = pixelCoord / 2000.0;
 
 	// Apply scroll offset vertically
 	vec2 scrolledPos = pos + vec2(0.0, -u_scroll * 0.0004);

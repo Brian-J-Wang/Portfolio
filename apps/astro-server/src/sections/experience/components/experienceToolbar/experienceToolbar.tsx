@@ -1,5 +1,6 @@
 import clsx from "clsx";
 import type React from "react";
+import Text from "@/components/ui/text";
 import type { DetailLevel } from "@/features/experience/experience.types";
 import styles from "./experienceToolbar.module.css";
 
@@ -14,36 +15,42 @@ const ExperienceToolbar: React.FC<ExperienceToolbarProps> = ({
 	detailLevel,
 	onDetailLevelChange,
 }) => {
+	const activeIndex = detailOptions.indexOf(detailLevel);
+
 	return (
-		<div className="flex flex-col gap-3 pl-8">
-			<span className={styles.experienceToolbar__label}>
+		<div className="flex items-center gap-24 pl-8">
+			<Text as="span" variant="eyebrow" tone="muted">
 				Detail Level
-			</span>
+			</Text>
 			<div
 				role="radiogroup"
 				aria-label="Experience detail level"
 				className={clsx(
 					styles.experienceToolbar__group,
-					"flex flex-wrap gap-1 p-1",
+					"flex flex-1 items-center gap-0.5 p-0.5",
 				)}>
-				{detailOptions.map((option) => {
-					const isActive = detailLevel === option;
+				{detailOptions.map((option, index) => {
+					const isFilled = index <= activeIndex;
+					const isSelected = detailLevel === option;
 
 					return (
 						<button
 							key={option}
 							type="button"
 							role="radio"
-							aria-checked={isActive}
+							aria-checked={isSelected}
+							aria-label={option}
+							title={option}
 							onClick={() => onDetailLevelChange(option)}
 							className={clsx(
-								styles.experienceToolbar__button,
-								isActive &&
-									styles["experienceToolbar__button--active"],
-								"flex-1 px-3 py-1.5 text-center",
-							)}>
-							{option}
-						</button>
+								styles.experienceToolbar__segment,
+								isFilled &&
+									styles[
+										"experienceToolbar__segment--filled"
+									],
+								"flex-1 p-0",
+							)}
+						/>
 					);
 				})}
 			</div>

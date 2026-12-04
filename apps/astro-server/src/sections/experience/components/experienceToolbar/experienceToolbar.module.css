@@ -1,41 +1,51 @@
-.experienceToolbar__label {
-	font-size: var(--text-xs, 0.75rem);
-	font-weight: 600;
-	text-transform: uppercase;
-	letter-spacing: 0.06em;
-	color: var(--foreground-muted);
+.experienceToolbar__value {
+	text-transform: capitalize;
 }
 
 .experienceToolbar__group {
-	border: 1px solid var(--color-neutral-200);
-	border-radius: 10px;
-	background-color: var(--color-white);
+	height: 24px;
+	border: 1px solid var(--border);
+	border-radius: 9999px;
+	background-color: var(--card);
 }
 
-.experienceToolbar__button {
-	font-size: var(--text-sm);
-	font-weight: 500;
-	text-transform: capitalize;
-	color: var(--foreground-soft);
-	background-color: transparent;
+.experienceToolbar__segment {
+	height: 100%;
 	border: none;
-	border-radius: 8px;
+	background-color: var(--color-neutral-200);
 	cursor: pointer;
 	transition:
-		background-color 0.15s ease,
-		color 0.15s ease;
+		background-color 0.2s ease,
+		transform 0.15s ease;
 }
 
-.experienceToolbar__button:hover {
-	color: var(--foreground);
+.experienceToolbar__segment:first-child {
+	border-top-left-radius: 9999px;
+	border-bottom-left-radius: 9999px;
 }
 
-.experienceToolbar__button--active {
-	color: var(--color-secondary);
+.experienceToolbar__segment:last-child {
+	border-top-right-radius: 9999px;
+	border-bottom-right-radius: 9999px;
+}
+
+.experienceToolbar__segment:hover {
 	background-color: color-mix(
 		in oklab,
-		var(--color-secondary) 12%,
-		transparent
+		var(--secondary) 45%,
+		var(--color-neutral-200)
 	);
-	font-weight: 600;
+}
+
+.experienceToolbar__segment--filled {
+	background-color: var(--secondary);
+}
+
+.experienceToolbar__segment--filled:hover {
+	background-color: var(--secondary);
+}
+
+.experienceToolbar__segment:focus-visible {
+	outline: 2px solid var(--secondary);
+	outline-offset: 2px;
 }

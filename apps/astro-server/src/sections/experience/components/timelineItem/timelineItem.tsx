@@ -33,7 +33,7 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
 	return (
 		<li>
 			<article className="w-full">
-				<header className="flex flex-col sm:flex-row items-start justify-between gap-2 sm:gap-4 mb-2 ">
+				<header className="mb-2 flex flex-col items-start justify-between gap-2 sm:flex-row sm:gap-4">
 					<div>
 						<Text as="h3" bold>
 							{title}
@@ -62,7 +62,7 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
 						)}
 
 						{entry.techStack.length > 0 && (
-							<div className="flex flex-wrap gap-2 mb-3">
+							<div className="mb-3 flex flex-wrap gap-2">
 								{entry.techStack.map((tech) => (
 									<TechIcon
 										key={tech}
@@ -78,7 +78,7 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
 						<Text tone="soft">{entry.summary}</Text>
 
 						{showFull && entry.highlights.length > 0 && (
-							<ul className="list-none flex flex-col gap-2 m-0 p-0 mb-3">
+							<ul className="m-0 mb-3 flex list-none flex-col gap-2 p-0">
 								{entry.highlights.map((highlight) => (
 									<li
 										key={highlight}
@@ -86,7 +86,7 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
 										<span
 											className={clsx(
 												styles.timelineItem__bullet,
-												"shrink-0 w-1.5 h-1.5 mt-2",
+												"mt-2 h-1.5 w-1.5 shrink-0",
 											)}
 											aria-hidden="true"
 										/>
@@ -99,7 +99,7 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
 						)}
 
 						{showFull && entry.links && entry.links.length > 0 && (
-							<div className="flex flex-wrap gap-4 mt-2">
+							<div className="mt-2 flex flex-wrap gap-4">
 								{entry.links.map((link) => (
 									<a
 										key={link.href}

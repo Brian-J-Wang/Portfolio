@@ -49,3 +49,28 @@
 	outline: 2px solid var(--secondary);
 	outline-offset: 2px;
 }
+
+.experienceToolbar__checkbox-wrapper {
+	border-radius: 9999px;
+	border: 1px solid var(--border);
+	background-color: var(--card);
+}
+
+.experienceToolbar__checkbox-wrapper:hover .experienceToolbar__checkboxFill {
+	background-color: var(--color-secondary-300);
+}
+
+.experienceToolbar__checkbox-wrapper:has(input:focus-visible) {
+	outline: 2px solid var(--secondary);
+	outline-offset: 2px;
+}
+
+.experienceToolbar__checkboxFill {
+	border-radius: 9999px;
+	background-color: transparent;
+	transition: background-color 0.15s ease;
+}
+
+.experienceToolbar__checkboxFill--checked {
+	background-color: var(--secondary);
+}

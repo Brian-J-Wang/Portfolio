@@ -3,9 +3,11 @@ import { useState } from "react";
 import type React from "react";
 import type {
 	DetailLevel,
+	ExperienceType,
 	TimelineEntriesByYear,
 	TimelineEntry,
 } from "@/features/experience/experience.types";
+import { filterTimelineEntries } from "@/features/experience/experience.utils";
 import ExperienceToolbar from "../experienceToolbar/experienceToolbar";
 import TimelineItem from "../timelineItem/timelineItem";
 import styles from "./experienceTimeline.module.css";
@@ -21,6 +23,7 @@ const ExperienceTimeline: React.FC<ExperienceTimelineProps> = ({
 	const [expandedIds, setExpandedIds] = useState<Set<string>>(
 		() => new Set(),
 	);
+	const [showEducation, setShowEducation] = useState(true);
 
 	const handleDetailLevelChange = (nextLevel: DetailLevel) => {
 		setDetailLevel(nextLevel);
@@ -41,28 +44,39 @@ const ExperienceTimeline: React.FC<ExperienceTimelineProps> = ({
 		});
 	};
 
+	const activeTypes = new Set<ExperienceType>(
+		showEducation ? ["work", "education"] : ["work"],
+	);
+	const filteredEntriesByYear = filterTimelineEntries(entriesByYear, {
+		activeTypes,
+	});
+
 	return (
-		<div className="flex flex-col md:flex-row gap-6 md:gap-12 w-full items-start">
+		<div className="flex w-full flex-col items-start gap-6 md:flex-row md:gap-12">
 			<aside
-				className="w-full md:w-auto md:sticky md:top-24 flex-[1_1_30%]"
+				className="w-full flex-[1_1_30%] md:sticky md:top-24 md:w-auto"
 				aria-label="Experience controls">
 				<ExperienceToolbar
 					detailLevel={detailLevel}
 					onDetailLevelChange={handleDetailLevelChange}
+					showEducation={showEducation}
+					onToggleEducation={setShowEducation}
 				/>
 			</aside>
 
-			<ol className="list-none flex flex-col gap-8 flex-[1_1_70%] px-8">
-				{Object.entries(entriesByYear).map(([year, entries]) => (
-					<ExperienceTimelineGroup
-						key={year}
-						year={year}
-						entries={entries}
-						detailLevel={detailLevel}
-						expandedIds={expandedIds}
-						onToggleExpand={handleToggleExpand}
-					/>
-				))}
+			<ol className="flex flex-[1_1_70%] list-none flex-col gap-8 px-8">
+				{Object.entries(filteredEntriesByYear).map(
+					([year, entries]) => (
+						<ExperienceTimelineGroup
+							key={year}
+							year={year}
+							entries={entries}
+							detailLevel={detailLevel}
+							expandedIds={expandedIds}
+							onToggleExpand={handleToggleExpand}
+						/>
+					),
+				)}
 			</ol>
 		</div>
 	);

@@ -45,7 +45,7 @@ const ProjectCarousel: React.FC<ProjectCarouselProps> = ({ projects }) => {
 						</p>
 						<span className={styles.exploreCard__cta}>
 							View All Projects
-							<ArrowRight className="w-4 h-4" />
+							<ArrowRight className="h-4 w-4" />
 						</span>
 					</a>
 				</CarouselItem>

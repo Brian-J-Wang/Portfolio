@@ -8,10 +8,10 @@ export default function HeroCard() {
 	return (
 		<Card
 			className={clsx(
-				"h-full w-full flex-row! p-0! gap-0!",
+				"h-full w-full flex-row! gap-0! p-0!",
 				styles.container,
 			)}>
-			<div className="h-full flex flex-col justify-center flex-1 ml-(--page-margins) gap-4">
+			<div className="ml-(--page-margins) flex h-full flex-1 flex-col justify-center gap-4">
 				<SectionTitle className="text-left">Hello!</SectionTitle>
 				<p className={styles.message}>
 					I build full-stack web applications using Astro, TypeScript,
@@ -26,7 +26,7 @@ export default function HeroCard() {
 			<img
 				src="profile.png"
 				alt="Casual image of me waving"
-				className={clsx("flex-1 h-full", styles.profileImage)}
+				className={clsx("h-full flex-1", styles.profileImage)}
 			/>
 			<CardInset anchor="bottomRight" className="flex flex-col gap-2 p-2">
 				<IconLink

@@ -14,7 +14,7 @@ const SectionTitle: React.FC<SectionTitleProps> = ({
 }: SectionTitleProps) => {
 	return (
 		<div className={className}>
-			<h2 className={clsx(styles.title, "text-5xl text-center mb-4")}>
+			<h2 className={clsx(styles.title, "mb-4 text-center text-5xl")}>
 				{children}
 			</h2>
 			{subtitle && <p className={styles.subtitle}>{subtitle}</p>}

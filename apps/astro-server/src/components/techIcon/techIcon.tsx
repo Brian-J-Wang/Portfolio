@@ -65,7 +65,7 @@ const TechIcon: React.FC<TechIconProps> = ({
 			}}
 			className={clsx(
 				techIconVariants({ variant, size }),
-				"gap-2 items-center rounded-xs",
+				"items-center gap-2 rounded-xs",
 				className,
 			)}
 			onClick={onClick}>

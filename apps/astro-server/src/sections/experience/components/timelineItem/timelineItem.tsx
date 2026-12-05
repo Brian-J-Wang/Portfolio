@@ -20,7 +20,6 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
 	entry,
 	detailLevel = "detailed",
 	isExpanded = false,
-	onToggleExpand,
 }) => {
 	const isWork = entry.type === "work";
 	const title = isWork ? entry.role : entry.degree;

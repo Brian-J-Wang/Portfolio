@@ -48,19 +48,19 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ projectData }) => {
 		<div
 			className={clsx(
 				styles.projectCard,
-				"flex flex-col justify-end relative overflow-hidden w-full h-full min-h-0",
+				"relative flex h-full min-h-0 w-full flex-col justify-end overflow-hidden",
 			)}>
 			<div
 				className={clsx(
 					styles.projectCard__background,
-					"absolute top-0 left-0 w-full h-full z-0",
+					"absolute top-0 left-0 z-0 h-full w-full",
 				)}
 			/>
 			<div className="relative z-10 w-full">
-				<div className="flex justify-between items-center">
+				<div className="flex items-center justify-between">
 					<div
 						ref={titleContainerRef}
-						className="flex-1 min-w-0 overflow-hidden">
+						className="min-w-0 flex-1 overflow-hidden">
 						<h3
 							ref={titleRef}
 							style={marqueeStyle}
@@ -68,13 +68,13 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ projectData }) => {
 								styles.projectCard__title,
 								overflowDistance > 0 &&
 									styles["projectCard__title--marquee"],
-								"inline-block whitespace-nowrap px-6",
+								"inline-block px-6 whitespace-nowrap",
 							)}>
 							{projectData.name}
 						</h3>
 					</div>
 					{projectData.links && (
-						<div className="flex justify-end items-end shrink-0 relative">
+						<div className="relative flex shrink-0 items-end justify-end">
 							<ConcaveRadius
 								anchor="bottomRight"
 								className="absolute bottom-0 -left-4"
@@ -99,11 +99,11 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ projectData }) => {
 				<div
 					className={clsx(
 						styles.projectCard__body,
-						"pt-6 px-8 pb-6",
+						"px-8 pt-6 pb-6",
 					)}>
 					<div className="flex flex-col justify-between">
 						<div>
-							<div className="flex flex-wrap gap-1.5 mb-3">
+							<div className="mb-3 flex flex-wrap gap-1.5">
 								{projectData.tech_stack.map((tech) => (
 									<TechIcon
 										key={tech}

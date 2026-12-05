@@ -31,7 +31,7 @@ const ContactForm = () => {
 			noValidate
 			action="submit"
 			className={clsx(
-				"w-100 pt-7 pb-8 px-8 box-content",
+				"box-content w-100 px-8 pt-7 pb-8",
 				styles.contactForm,
 			)}
 			onSubmit={handleSubmit(handleSend)}

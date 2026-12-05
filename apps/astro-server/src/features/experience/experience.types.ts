@@ -34,5 +34,3 @@ export type EducationEntry = BaseTimelineEntry & {
 };
 
 export type TimelineEntry = WorkEntry | EducationEntry;
-
-export type TimelineEntriesByYear = Record<string, TimelineEntry[]>;

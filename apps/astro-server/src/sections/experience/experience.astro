@@ -1,11 +1,10 @@
 ---
 import Section from "@/components/section/section";
 import SectionTitle from "@/components/section/sectionTitle";
-import { timelineEntries } from "@/features/experience/experience.data";
 import ExperienceTimeline from "./components/experienceTimeline/experienceTimeline";
 ---
 
 <Section>
 	<SectionTitle className="mb-4 ml-8"> Experience </SectionTitle>
-	<ExperienceTimeline entriesByYear={timelineEntries} client:visible />
+	<ExperienceTimeline client:visible />
 </Section>

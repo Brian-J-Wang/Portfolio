@@ -88,6 +88,7 @@ async def test_sync_project_appends_github_link_when_missing(project_service_dep
 	with patch("app.services.project_service.Project", side_effect=lambda **kwargs: SimpleNamespace(**kwargs)):
 		await service.sync_project_from_webhook(event)
 
+	github_service.get_github_project.assert_called_once_with("Brian-J-Wang/test-portfolio-repo")
 	project_repository.upsert_project.assert_awaited_once()
 	repo_id, saved_project = project_repository.upsert_project.call_args.args
 	assert repo_id == "R_kgDOUnitLink"

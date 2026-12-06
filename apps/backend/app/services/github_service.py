@@ -22,13 +22,11 @@ class GithubService:
 		url = self.get_github_url(repo)
 		return GithubProject.from_github(url, headers=self.header)
 
-	def get_github_url(self, repo_name: str) -> str:
-		return f"https://api.github.com/repos/{repo_name}/contents/portfolio.md"
+	def get_github_url(self, repo_full_name: str) -> str:
+		return f"https://api.github.com/repos/{repo_full_name}/contents/portfolio.md"
 	
 	def get_github_url_from_github_link(self, github_link):
 		return urlparse(github_link).path.strip("/")
-	
-
 
 def get_github_service(
 	settings: Settings = Depends(get_settings),

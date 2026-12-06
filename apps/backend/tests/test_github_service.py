@@ -15,3 +15,8 @@ def test_github_service_get_github_url_from_github_link(github_service: GithubSe
 	assert github_service.get_github_url_from_github_link("https://github.com/Brian-J-Wang/test-repo") == (
 		"Brian-J-Wang/test-repo"
 	)
+
+def test_github_service_get_github_url_from_github_link_with_trailing_slash(github_service: GithubService):
+	assert github_service.get_github_url_from_github_link("https://github.com/Brian-J-Wang/test-repo/") == (
+		"Brian-J-Wang/test-repo"
+	)

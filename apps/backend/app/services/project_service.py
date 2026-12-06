@@ -22,7 +22,7 @@ class ProjectService():
 		if isinstance(webhook_payload, PushEvent) and webhook_payload.ref != "refs/heads/main":
 			return
 
-		github_repo = self.github_service.get_github_project(webhook_payload.repository.name)
+		github_repo = self.github_service.get_github_project(webhook_payload.repository.full_name)
 
 		if not any(link.link_type == "github" for link in github_repo.metadata.links):
 			github_repo.metadata.links.append(ProjectLinks(link_type="github", href=webhook_payload.repository.html_url))

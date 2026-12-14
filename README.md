@@ -19,7 +19,9 @@ Starting a development server is easy. Make sure you have the following installe
     DB_USER="devUser"
     DB_PASS="devPassword"
     DB_HOST="mongo_db"
-    GH_TOKEN=your_github_token_here
+    GH_TOKEN="github_pat_..."
+    RS_TOKEN=" "
+    TARGET_EMAIL=" "
     ```
 
     For the .env.mongo file, the username and password fields must match the values in the .env.backend file. Otherwise, the backend will not be able to connect properly to the database.
